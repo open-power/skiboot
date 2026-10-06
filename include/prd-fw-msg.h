@@ -17,6 +17,7 @@ enum {
 	PRD_FW_MSG_TYPE_HBRT_FSP = 4,
 	PRD_FW_MSG_TYPE_ERROR_LOG = 5,
 	PRD_FW_MSG_TYPE_FSP_HBRT = 6,
+	PRD_FW_MSG_TYPE_GET_ELOG_TIME = 15,
 };
 
 struct prd_fw_msg {
@@ -33,6 +34,10 @@ struct prd_fw_msg {
 		struct {
 			char	data;
 		} mbox_msg;
+		struct {
+			__be32	y_m_d;
+			__be64	h_m_s_ms;
+		} __packed datetime;
 	};
 };
 

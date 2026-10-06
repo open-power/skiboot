@@ -15,6 +15,7 @@
 #include <mem_region.h>
 #include <prd-fw-msg.h>
 #include <hostservices.h>
+#include <rtc.h>
 
 enum events {
 	EVENT_ATTN	= 1 << 0,
@@ -635,6 +636,31 @@ static int prd_msg_handle_firmware_req(struct opal_prd_msg *msg)
 			prd_msg_fsp_req = NULL;
 		}
 		break;
+	case PRD_FW_MSG_TYPE_GET_ELOG_TIME:
+	{
+		uint32_t y_m_d;
+		uint64_t h_m_s_ms;
+
+		rc = rtc_cache_get_datetime(&y_m_d, &h_m_s_ms);
+		if (rc) {
+			prlog(PR_DEBUG, "PRD: GET_ELOG_TIME: RTC not available, rc=%d\n", rc);
+			fw_resp->type = cpu_to_be64(PRD_FW_MSG_TYPE_RESP_GENERIC);
+			fw_resp->generic_resp.status = cpu_to_be64(rc);
+			prd_msg->fw_resp.len = cpu_to_be64(PRD_FW_MSG_BASE_SIZE +
+							sizeof(fw_resp->generic_resp));
+			prd_msg->hdr.size = cpu_to_be16(sizeof(*prd_msg));
+			rc = 0;
+			break;
+		}
+		fw_resp->type = cpu_to_be64(PRD_FW_MSG_TYPE_GET_ELOG_TIME);
+		fw_resp->datetime.y_m_d = cpu_to_be32(y_m_d);
+		fw_resp->datetime.h_m_s_ms = cpu_to_be64(h_m_s_ms);
+		prd_msg->fw_resp.len = cpu_to_be64(PRD_FW_MSG_BASE_SIZE +
+						sizeof(fw_resp->datetime));
+		prd_msg->hdr.size = cpu_to_be16(sizeof(*prd_msg));
+		rc = 0;
+		break;
+	}
 	default:
 		prlog(PR_DEBUG, "PRD: Unsupported fw_request type : 0x%llx\n",
 		      be64_to_cpu(fw_req->type));
