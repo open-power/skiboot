@@ -49,7 +49,8 @@
   .debug_macro    0 : { *(.debug_macro) }				\
   .debug_addr     0 : { *(.debug_addr) }				\
   .debug_rnglists 0 : { *(.debug_rnglists) }				\
-  .debug_loclists 0 : { *(.debug_loclists) }
+  .debug_loclists 0 : { *(.debug_loclists) }				\
+  .debug_line_str 0 : { *(.debug_line_str) }
 
 ENTRY(boot_entry);
 SECTIONS

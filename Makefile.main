@@ -197,6 +197,9 @@ LDFLAGS_FINAL = -m elf64lppc --no-multi-toc -N --build-id=none --whole-archive
 LDFLAGS_FINAL += -static -nostdlib -pie -Ttext-segment=$(LD_TEXT) --oformat=elf64-powerpc
 LDFLAGS_FINAL += --orphan-handling=warn
 LDFLAGS_FINAL += $(call try-ldflag,$(LD),--no-warn-rwx-segments)
+# skiboot self-relocates from .rela.dyn; newer binutils errors on relocs in RO
+# segments
+LDFLAGS_FINAL += $(call try-ldflag,$(LD),-z notext)
 
 LDRFLAGS=-melf64ppc
 # Debug stuff
