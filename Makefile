@@ -54,9 +54,9 @@ STACK_CHECK ?= $(DEBUG)
 # Little-endian does not yet build. Include it here to set ELF ABI.
 LITTLE_ENDIAN ?= 0
 # ELF v2 ABI is more efficient and compact
-ELF_ABI_v2 ?= $(LITTLE_ENDIAN)
+ELF_ABI_v2 ?= 1
 # Discard unreferenced code and data at link-time
-DEAD_CODE_ELIMINATION ?= 0
+DEAD_CODE_ELIMINATION ?= 1
 # Try to build without FSP code
 CONFIG_FSP?=1
 # Try to build without POWER8 support
