@@ -22,7 +22,7 @@ $(LIBC_TEST:%=%-gcov-run) : %-run: %
 	$(call Q, TEST-COVERAGE ,$< , $<)
 
 $(LIBC_DUALLIB_TEST:%=%-gcov-run) : %-run: %
-	$(eval	LCOV_DIRS += -d $(dir $<) )
+	$(if $(findstring -d $(dir $<) ,$(LCOV_DIRS) ),,$(eval LCOV_DIRS += -d $(dir $<) ))
 	$(call Q, TEST-COVERAGE , (cd $(dir $<); GCOV_PREFIX_STRIP=`(c=0; while [ "\`pwd\`" != '/' ]; do cd ..; c=\`expr 1 + $$c\`; done; echo $$c)` ./$(notdir $<) ), $< )
 
 $(LIBC_TEST:%=%-check) : %-check: %
