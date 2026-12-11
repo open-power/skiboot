@@ -14,11 +14,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
 
+      - name: Set up dedicated Python environment
+        uses: actions/setup-python@v5
+
       - name: Install apt dependencies
         run: sudo apt-get update &&
           sudo apt-get install -qq build-essential gcc-powerpc64le-linux-gnu git lcov
           device-tree-compiler libssl-dev libmbedtls-dev python3-sphinx
           python3-recommonmark
+
       - name: Generate docs and coverage report
         run: ./opal-ci/build-docs.sh
 
