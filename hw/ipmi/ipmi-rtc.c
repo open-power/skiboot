@@ -20,10 +20,7 @@ static enum {
 	idle,
 	waiting,
 	read_updated,
-	write_success,
 	read_error,
-	write_error,
-	write_wrong_state,
 } time_status;
 
 static void get_sel_time_error(struct ipmi_msg *msg)
@@ -50,27 +47,6 @@ static void get_sel_time_complete(struct ipmi_msg *msg)
 	ipmi_free_msg(msg);
 }
 
-static void set_sel_time_error(struct ipmi_msg *msg)
-{
-	lock(&time_lock);
-	if (msg->cc == IPMI_NOT_IN_MY_STATE_ERR) {
-		/* BMC in NTP mode does not allow this */
-		time_status = write_wrong_state;
-	} else {
-		time_status = write_error;
-	}
-	unlock(&time_lock);
-	ipmi_free_msg(msg);
-}
-
-static void set_sel_time_complete(struct ipmi_msg *msg)
-{
-	lock(&time_lock);
-	time_status = write_success;
-	unlock(&time_lock);
-	ipmi_free_msg(msg);
-}
-
 static int64_t ipmi_get_sel_time(void)
 {
 	struct ipmi_msg *msg;
@@ -90,12 +66,9 @@ static int64_t ipmi_set_sel_time(uint32_t _tv)
 	struct ipmi_msg *msg;
 	const le32 tv = cpu_to_le32(_tv);
 
-	msg = ipmi_mkmsg(IPMI_DEFAULT_INTERFACE, IPMI_SET_SEL_TIME,
-			 set_sel_time_complete, NULL, (void *)&tv, sizeof(tv), 0);
+	msg = ipmi_mkmsg_simple(IPMI_SET_SEL_TIME, (void *)&tv, sizeof(tv));
 	if (!msg)
 		return OPAL_HARDWARE;
-
-	msg->error = set_sel_time_error;
 
 	return ipmi_queue_msg(msg);
 }
@@ -135,53 +108,30 @@ static int64_t ipmi_opal_rtc_read(__be32 *__ymd, __be64 *__hmsm)
 		time_status = idle;
 		unlock(&time_lock);
 		return OPAL_HARDWARE;
-	default:
-		/* Clear out stale write status */
-		time_status = idle;
-		unlock(&time_lock);
-		return OPAL_BUSY;
 	}
 
 	return OPAL_INTERNAL_ERROR;
 }
 
+/*
+ * The time is sent to the BMC and the result isn't waited for. A BMC that
+ * keeps its own time, from NTP for example, refuses to have it set, and
+ * some of those don't say that this is why. If that were reported as a
+ * failure, an operating system that keeps the clock in step with its own
+ * would try again every couple of seconds for as long as it runs.
+ */
 static int64_t ipmi_opal_rtc_write(uint32_t year_month_day,
 				  uint64_t hour_minute_second_millisecond)
 {
 	time_t t;
 	struct tm tm;
 
-	lock(&time_lock);
-	switch (time_status) {
-	case idle:
-		time_status = waiting;
-		unlock(&time_lock);
-		datetime_to_tm(year_month_day, hour_minute_second_millisecond, &tm);
-		t = mktime(&tm);
-		return ipmi_set_sel_time(t);
-	case write_success:
-		time_status = idle;
-		unlock(&time_lock);
-		return OPAL_SUCCESS;
-	case waiting:
-		unlock(&time_lock);
-		return OPAL_BUSY_EVENT;
-	case write_error:
-		time_status = idle;
-		unlock(&time_lock);
+	datetime_to_tm(year_month_day, hour_minute_second_millisecond, &tm);
+	t = mktime(&tm);
+	if (ipmi_set_sel_time(t) != OPAL_SUCCESS)
 		return OPAL_HARDWARE;
-	case write_wrong_state:
-		time_status = idle;
-		unlock(&time_lock);
-		return OPAL_WRONG_STATE;
-	default:
-		/* Clear out stale read status */
-		time_status = idle;
-		unlock(&time_lock);
-		return OPAL_BUSY;
-	}
 
-	return OPAL_INTERNAL_ERROR;
+	return OPAL_SUCCESS;
 }
 
 void ipmi_rtc_init(void)
