@@ -611,11 +611,13 @@ static struct ipmi_msg *bt_alloc_ipmi_msg(size_t request_size, size_t response_s
 				__func__, request_size);
 		return NULL;
 	}
-	if (response_size + BT_MIN_RESP_LEN + 1 > bt.caps.output_buf_len) {
-		prerror("%s response size too large for BT FIFO  %ld)\n",
-				__func__, response_size);
-		return NULL;
-	}
+	/*
+	 * The response size isn't checked against the FIFO. It is the most
+	 * the caller will accept, not what the BMC will send, and
+	 * opal_ipmi_send() always asks for IPMI_MAX_RESP_SIZE, which is one
+	 * byte more than fits in a 64 byte FIFO. bt_get_resp() cuts short a
+	 * response that is longer than the caller asked for.
+	 */
 
 	bt_msg = zalloc(sizeof(struct bt_msg) + MAX(request_size, response_size));
 	if (!bt_msg)
