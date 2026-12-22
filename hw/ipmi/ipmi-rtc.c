@@ -113,7 +113,14 @@ static int64_t ipmi_opal_rtc_read(__be32 *__ymd, __be64 *__hmsm)
 	case idle:
 		time_status = waiting;
 		unlock(&time_lock);
-		return ipmi_get_sel_time();
+		if (ipmi_get_sel_time() != OPAL_SUCCESS) {
+			lock(&time_lock);
+			time_status = idle;
+			unlock(&time_lock);
+			return OPAL_HARDWARE;
+		}
+		/* The time isn't here yet: the caller has to ask again. */
+		return OPAL_BUSY_EVENT;
 	case read_updated:
 		rtc_cache_get_datetime(&ymd, &hmsm);
 		*__ymd = cpu_to_be32(ymd);
