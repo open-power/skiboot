@@ -11,12 +11,20 @@
 #include <opal.h>
 #include <timebase.h>
 
+/*
+ * A chassis control request that has been queued and has not completed.
+ * The OS may ask for the same thing many times over, and each message
+ * takes a place in a short queue.
+ */
+static bool chassis_control_pending[IPMI_CHASSIS_SOFT_SHUTDOWN + 1];
+
 static void ipmi_chassis_control_complete(struct ipmi_msg *msg)
 {
 	uint8_t request = msg->data[0];
 	uint8_t cc = msg->cc;
 
 	ipmi_free_msg(msg);
+	chassis_control_pending[request] = false;
 	if (cc == IPMI_CC_NO_ERROR)
 		return;
 
@@ -32,12 +40,17 @@ static void ipmi_chassis_control_complete(struct ipmi_msg *msg)
 int ipmi_chassis_control(uint8_t request)
 {
 	struct ipmi_msg *msg;
+	int rc;
 
 	if (!ipmi_present())
 		return OPAL_CLOSED;
 
 	if (request > IPMI_CHASSIS_SOFT_SHUTDOWN)
 		return OPAL_PARAMETER;
+
+	/* Already on its way to the BMC */
+	if (chassis_control_pending[request])
+		return OPAL_SUCCESS;
 
 	msg = ipmi_mkmsg(IPMI_DEFAULT_INTERFACE, IPMI_CHASSIS_CONTROL,
 			 ipmi_chassis_control_complete, NULL,
@@ -50,7 +63,12 @@ int ipmi_chassis_control(uint8_t request)
 	prlog(PR_INFO, "IPMI: sending chassis control request 0x%02x\n",
 			request);
 
-	return ipmi_queue_msg(msg);
+	chassis_control_pending[request] = true;
+	rc = ipmi_queue_msg(msg);
+	if (rc)
+		chassis_control_pending[request] = false;
+
+	return rc;
 }
 
 int ipmi_set_power_state(uint8_t system, uint8_t device)
