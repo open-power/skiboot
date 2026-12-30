@@ -19,7 +19,7 @@
                 <table cellpadding=1 border=0 width="100%">
           <tr>
             <td width="10%" class="headerItem">Current view:</td>
-            <td width="10%" class="headerValue"><a href="../index.html">top level</a> - <a href="index.html">test</a> - dt_common.c<span style="font-size: 80%;"> (source / <a href="dt_common.c.func-c.html">functions</a>)</span></td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory test">test</a> - dt_common.c<span style="font-size: 80%;"> (source / <a href="dt_common.c.func-c.html" title="Click to go to function table">functions</a>)</span></td>
             <td width="5%"></td>
             <td width="5%"></td>
             <td width="5%" class="headerCovTableHead">Coverage</td>
@@ -37,21 +37,12 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-10-16 15:38:54</td>
+            <td class="headerValue">2026-12-30 15:10:12</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryLo">66.7&nbsp;%</td>
             <td class="headerCovTableEntry">3</td>
             <td class="headerCovTableEntry">2</td>
-          </tr>
-          <tr>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td class="headerItem">Branches:</td>
-            <td class="headerCovTableEntryHi">-</td>
-            <td class="headerCovTableEntry">0</td>
-            <td class="headerCovTableEntry">0</td>
           </tr>
                   <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
                 </table>
@@ -67,67 +58,67 @@
             </tr>
             <tr>
               <td>
-<pre class="sourceHeading">             Branch data     Line data    Source code</pre>
+<pre class="sourceHeading">            Line data    Source code</pre>
 <pre class="source">
-<span id="L1"><span class="lineNum">       1</span>                 :             : // SPDX-License-Identifier: Apache-2.0 OR GPL-2.0-or-later</span>
-<span id="L2"><span class="lineNum">       2</span>                 :             : /* Copyright 2015-2017 IBM Corp. */</span>
-<span id="L3"><span class="lineNum">       3</span>                 :             : </span>
-<span id="L4"><span class="lineNum">       4</span>                 :             : #include &lt;skiboot.h&gt;</span>
-<span id="L5"><span class="lineNum">       5</span>                 :             : #include &lt;stdlib.h&gt;</span>
-<span id="L6"><span class="lineNum">       6</span>                 :             : </span>
-<span id="L7"><span class="lineNum">       7</span>                 :             : #include &quot;../include/device.h&quot;</span>
-<span id="L8"><span class="lineNum">       8</span>                 :             : </span>
-<span id="L9"><span class="lineNum">       9</span>                 :             : /* dump_dt() is used in hdata/test/hdata_to_dt.c and core/test/run-device.c</span>
-<span id="L10"><span class="lineNum">      10</span>                 :             :  * this file is directly #included in both</span>
-<span id="L11"><span class="lineNum">      11</span>                 :             :  */</span>
-<span id="L12"><span class="lineNum">      12</span>                 :             : </span>
-<span id="L13"><span class="lineNum">      13</span>                 :<span class="tlaGNC tlaBgGNC">         463 : static void indent_num(unsigned indent)</span></span>
-<span id="L14"><span class="lineNum">      14</span>                 :             : {</span>
-<span id="L15"><span class="lineNum">      15</span>                 :             :         unsigned int i;</span>
-<span id="L16"><span class="lineNum">      16</span>                 :             : </span>
-<span id="L17"><span class="lineNum">      17</span>                 :<span class="tlaGNC">        3115 :         for (i = 0; i &lt; indent; i++)</span></span>
-<span id="L18"><span class="lineNum">      18</span>                 :<span class="tlaGNC">        2652 :                 putc(' ', stdout);</span></span>
-<span id="L19"><span class="lineNum">      19</span>                 :<span class="tlaGNC">         463 : }</span></span>
-<span id="L20"><span class="lineNum">      20</span>                 :             : </span>
-<span id="L21"><span class="lineNum">      21</span>                 :<span class="tlaUNC tlaBgUNC">           0 : static void dump_val(unsigned indent, const void *prop, size_t size)</span></span>
-<span id="L22"><span class="lineNum">      22</span>                 :             : {</span>
-<span id="L23"><span class="lineNum">      23</span>                 :             :         size_t i;</span>
-<span id="L24"><span class="lineNum">      24</span>                 :<span class="tlaUNC">           0 :         int width = 78 - indent;</span></span>
-<span id="L25"><span class="lineNum">      25</span>                 :             : </span>
-<span id="L26"><span class="lineNum">      26</span>                 :<span class="tlaUNC">           0 :         for (i = 0; i &lt; size; i++) {</span></span>
-<span id="L27"><span class="lineNum">      27</span>                 :<span class="tlaUNC">           0 :                 printf(&quot;%02x&quot;, ((unsigned char *)prop)[i]);</span></span>
-<span id="L28"><span class="lineNum">      28</span>                 :<span class="tlaUNC">           0 :                 width -= 2;</span></span>
-<span id="L29"><span class="lineNum">      29</span>                 :<span class="tlaUNC">           0 :                 if(width &lt; 2) {</span></span>
-<span id="L30"><span class="lineNum">      30</span>                 :<span class="tlaUNC">           0 :                         printf(&quot;\n&quot;);</span></span>
-<span id="L31"><span class="lineNum">      31</span>                 :<span class="tlaUNC">           0 :                         indent_num(indent);</span></span>
-<span id="L32"><span class="lineNum">      32</span>                 :<span class="tlaUNC">           0 :                         width = 80 - indent;</span></span>
-<span id="L33"><span class="lineNum">      33</span>                 :             :                 }</span>
-<span id="L34"><span class="lineNum">      34</span>                 :             :         }</span>
-<span id="L35"><span class="lineNum">      35</span>                 :<span class="tlaUNC">           0 : }</span></span>
-<span id="L36"><span class="lineNum">      36</span>                 :             : </span>
-<span id="L37"><span class="lineNum">      37</span>                 :             : void dump_dt(const struct dt_node *root, unsigned indent, bool show_props);</span>
-<span id="L38"><span class="lineNum">      38</span>                 :             : </span>
-<span id="L39"><span class="lineNum">      39</span>                 :<span class="tlaGNC tlaBgGNC">         463 : void dump_dt(const struct dt_node *root, unsigned indent, bool show_props)</span></span>
-<span id="L40"><span class="lineNum">      40</span>                 :             : {</span>
-<span id="L41"><span class="lineNum">      41</span>                 :             :         const struct dt_node *i;</span>
-<span id="L42"><span class="lineNum">      42</span>                 :             :         const struct dt_property *p;</span>
-<span id="L43"><span class="lineNum">      43</span>                 :             : </span>
-<span id="L44"><span class="lineNum">      44</span>                 :<span class="tlaGNC">         463 :         indent_num(indent);</span></span>
-<span id="L45"><span class="lineNum">      45</span>                 :<span class="tlaGNC">         463 :         printf(&quot;node: %s\n&quot;, root-&gt;name);</span></span>
-<span id="L46"><span class="lineNum">      46</span>                 :             : </span>
-<span id="L47"><span class="lineNum">      47</span>                 :<span class="tlaGNC">         463 :         if (show_props) {</span></span>
-<span id="L48"><span class="lineNum">      48</span>                 :<span class="tlaGNC">           1 :                 list_for_each(&amp;root-&gt;properties, p, list) {</span></span>
-<span id="L49"><span class="lineNum">      49</span>                 :<span class="tlaUNC tlaBgUNC">           0 :                         indent_num(indent);</span></span>
-<span id="L50"><span class="lineNum">      50</span>                 :<span class="tlaUNC">           0 :                         printf(&quot;prop: %s size: %zu val: &quot;, p-&gt;name, p-&gt;len);</span></span>
-<span id="L51"><span class="lineNum">      51</span>                 :<span class="tlaUNC">           0 :                         dump_val(indent, p-&gt;prop, p-&gt;len);</span></span>
-<span id="L52"><span class="lineNum">      52</span>                 :<span class="tlaUNC">           0 :                         printf(&quot;\n&quot;);</span></span>
-<span id="L53"><span class="lineNum">      53</span>                 :             :                 }</span>
-<span id="L54"><span class="lineNum">      54</span>                 :             :         }</span>
-<span id="L55"><span class="lineNum">      55</span>                 :             : </span>
-<span id="L56"><span class="lineNum">      56</span>                 :<span class="tlaGNC tlaBgGNC">         915 :         list_for_each(&amp;root-&gt;children, i, list)</span></span>
-<span id="L57"><span class="lineNum">      57</span>                 :<span class="tlaGNC">         452 :                 dump_dt(i, indent + 2, show_props);</span></span>
-<span id="L58"><span class="lineNum">      58</span>                 :<span class="tlaGNC">         463 : }</span></span>
-<span id="L59"><span class="lineNum">      59</span>                 :             : </span>
+<span id="L1"><span class="lineNum">       1</span>              : // SPDX-License-Identifier: Apache-2.0 OR GPL-2.0-or-later</span>
+<span id="L2"><span class="lineNum">       2</span>              : /* Copyright 2015-2017 IBM Corp. */</span>
+<span id="L3"><span class="lineNum">       3</span>              : </span>
+<span id="L4"><span class="lineNum">       4</span>              : #include &lt;skiboot.h&gt;</span>
+<span id="L5"><span class="lineNum">       5</span>              : #include &lt;stdlib.h&gt;</span>
+<span id="L6"><span class="lineNum">       6</span>              : </span>
+<span id="L7"><span class="lineNum">       7</span>              : #include &quot;../include/device.h&quot;</span>
+<span id="L8"><span class="lineNum">       8</span>              : </span>
+<span id="L9"><span class="lineNum">       9</span>              : /* dump_dt() is used in hdata/test/hdata_to_dt.c and core/test/run-device.c</span>
+<span id="L10"><span class="lineNum">      10</span>              :  * this file is directly #included in both</span>
+<span id="L11"><span class="lineNum">      11</span>              :  */</span>
+<span id="L12"><span class="lineNum">      12</span>              : </span>
+<span id="L13"><span class="lineNum">      13</span> <span class="tlaGNC">         463 : static void indent_num(unsigned indent)</span></span>
+<span id="L14"><span class="lineNum">      14</span>              : {</span>
+<span id="L15"><span class="lineNum">      15</span>              :         unsigned int i;</span>
+<span id="L16"><span class="lineNum">      16</span>              : </span>
+<span id="L17"><span class="lineNum">      17</span> <span class="tlaGNC">        3115 :         for (i = 0; i &lt; indent; i++)</span></span>
+<span id="L18"><span class="lineNum">      18</span> <span class="tlaGNC">        2652 :                 putc(' ', stdout);</span></span>
+<span id="L19"><span class="lineNum">      19</span> <span class="tlaGNC">         463 : }</span></span>
+<span id="L20"><span class="lineNum">      20</span>              : </span>
+<span id="L21"><span class="lineNum">      21</span> <span class="tlaUNC">           0 : static void dump_val(unsigned indent, const void *prop, size_t size)</span></span>
+<span id="L22"><span class="lineNum">      22</span>              : {</span>
+<span id="L23"><span class="lineNum">      23</span>              :         size_t i;</span>
+<span id="L24"><span class="lineNum">      24</span> <span class="tlaUNC">           0 :         int width = 78 - indent;</span></span>
+<span id="L25"><span class="lineNum">      25</span>              : </span>
+<span id="L26"><span class="lineNum">      26</span> <span class="tlaUNC">           0 :         for (i = 0; i &lt; size; i++) {</span></span>
+<span id="L27"><span class="lineNum">      27</span> <span class="tlaUNC">           0 :                 printf(&quot;%02x&quot;, ((unsigned char *)prop)[i]);</span></span>
+<span id="L28"><span class="lineNum">      28</span> <span class="tlaUNC">           0 :                 width -= 2;</span></span>
+<span id="L29"><span class="lineNum">      29</span> <span class="tlaUNC">           0 :                 if(width &lt; 2) {</span></span>
+<span id="L30"><span class="lineNum">      30</span> <span class="tlaUNC">           0 :                         printf(&quot;\n&quot;);</span></span>
+<span id="L31"><span class="lineNum">      31</span> <span class="tlaUNC">           0 :                         indent_num(indent);</span></span>
+<span id="L32"><span class="lineNum">      32</span> <span class="tlaUNC">           0 :                         width = 80 - indent;</span></span>
+<span id="L33"><span class="lineNum">      33</span>              :                 }</span>
+<span id="L34"><span class="lineNum">      34</span>              :         }</span>
+<span id="L35"><span class="lineNum">      35</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L36"><span class="lineNum">      36</span>              : </span>
+<span id="L37"><span class="lineNum">      37</span>              : void dump_dt(const struct dt_node *root, unsigned indent, bool show_props);</span>
+<span id="L38"><span class="lineNum">      38</span>              : </span>
+<span id="L39"><span class="lineNum">      39</span> <span class="tlaGNC">         463 : void dump_dt(const struct dt_node *root, unsigned indent, bool show_props)</span></span>
+<span id="L40"><span class="lineNum">      40</span>              : {</span>
+<span id="L41"><span class="lineNum">      41</span>              :         const struct dt_node *i;</span>
+<span id="L42"><span class="lineNum">      42</span>              :         const struct dt_property *p;</span>
+<span id="L43"><span class="lineNum">      43</span>              : </span>
+<span id="L44"><span class="lineNum">      44</span> <span class="tlaGNC">         463 :         indent_num(indent);</span></span>
+<span id="L45"><span class="lineNum">      45</span> <span class="tlaGNC">         463 :         printf(&quot;node: %s\n&quot;, root-&gt;name);</span></span>
+<span id="L46"><span class="lineNum">      46</span>              : </span>
+<span id="L47"><span class="lineNum">      47</span> <span class="tlaGNC">         463 :         if (show_props) {</span></span>
+<span id="L48"><span class="lineNum">      48</span> <span class="tlaGNC">           1 :                 list_for_each(&amp;root-&gt;properties, p, list) {</span></span>
+<span id="L49"><span class="lineNum">      49</span> <span class="tlaUNC">           0 :                         indent_num(indent);</span></span>
+<span id="L50"><span class="lineNum">      50</span> <span class="tlaUNC">           0 :                         printf(&quot;prop: %s size: %zu val: &quot;, p-&gt;name, p-&gt;len);</span></span>
+<span id="L51"><span class="lineNum">      51</span> <span class="tlaUNC">           0 :                         dump_val(indent, p-&gt;prop, p-&gt;len);</span></span>
+<span id="L52"><span class="lineNum">      52</span> <span class="tlaUNC">           0 :                         printf(&quot;\n&quot;);</span></span>
+<span id="L53"><span class="lineNum">      53</span>              :                 }</span>
+<span id="L54"><span class="lineNum">      54</span>              :         }</span>
+<span id="L55"><span class="lineNum">      55</span>              : </span>
+<span id="L56"><span class="lineNum">      56</span> <span class="tlaGNC">         915 :         list_for_each(&amp;root-&gt;children, i, list)</span></span>
+<span id="L57"><span class="lineNum">      57</span> <span class="tlaGNC">         452 :                 dump_dt(i, indent + 2, show_props);</span></span>
+<span id="L58"><span class="lineNum">      58</span> <span class="tlaGNC">         463 : }</span></span>
+<span id="L59"><span class="lineNum">      59</span>              : </span>
         </pre>
               </td>
             </tr>

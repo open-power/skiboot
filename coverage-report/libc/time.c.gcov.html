@@ -19,7 +19,7 @@
                 <table cellpadding=1 border=0 width="100%">
           <tr>
             <td width="10%" class="headerItem">Current view:</td>
-            <td width="10%" class="headerValue"><a href="../index.html">top level</a> - <a href="index.html">libc</a> - time.c<span style="font-size: 80%;"> (source / <a href="time.c.func-c.html">functions</a>)</span></td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory libc">libc</a> - time.c<span style="font-size: 80%;"> (source / <a href="time.c.func-c.html" title="Click to go to function table">functions</a>)</span></td>
             <td width="5%"></td>
             <td width="5%"></td>
             <td width="5%" class="headerCovTableHead">Coverage</td>
@@ -37,21 +37,12 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-10-16 15:38:54</td>
+            <td class="headerValue">2026-12-30 15:10:12</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
             <td class="headerCovTableEntry">5</td>
             <td class="headerCovTableEntry">5</td>
-          </tr>
-          <tr>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td class="headerItem">Branches:</td>
-            <td class="headerCovTableEntryHi">-</td>
-            <td class="headerCovTableEntry">0</td>
-            <td class="headerCovTableEntry">0</td>
           </tr>
                   <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
                 </table>
@@ -67,150 +58,150 @@
             </tr>
             <tr>
               <td>
-<pre class="sourceHeading">             Branch data     Line data    Source code</pre>
+<pre class="sourceHeading">            Line data    Source code</pre>
 <pre class="source">
-<span id="L1"><span class="lineNum">       1</span>                 :             : #include &lt;stdbool.h&gt;</span>
-<span id="L2"><span class="lineNum">       2</span>                 :             : #include &lt;time.h&gt;</span>
-<span id="L3"><span class="lineNum">       3</span>                 :             : </span>
-<span id="L4"><span class="lineNum">       4</span>                 :             : /*</span>
-<span id="L5"><span class="lineNum">       5</span>                 :             :  * Returns the number of leap years prior to the given year.</span>
-<span id="L6"><span class="lineNum">       6</span>                 :             :  */</span>
-<span id="L7"><span class="lineNum">       7</span>                 :<span class="tlaGNC tlaBgGNC">         320 : static int leap_years(int year)</span></span>
-<span id="L8"><span class="lineNum">       8</span>                 :             : {</span>
-<span id="L9"><span class="lineNum">       9</span>                 :<span class="tlaGNC">         320 :         return (year-1)/4 + (year-1)/400 - (year-1)/100;</span></span>
-<span id="L10"><span class="lineNum">      10</span>                 :             : }</span>
-<span id="L11"><span class="lineNum">      11</span>                 :             : </span>
-<span id="L12"><span class="lineNum">      12</span>                 :<span class="tlaGNC">         765 : static int is_leap_year(int year)</span></span>
-<span id="L13"><span class="lineNum">      13</span>                 :             : {</span>
-<span id="L14"><span class="lineNum">      14</span>                 :<span class="tlaGNC">         765 :         return ((year % 4 == 0) &amp;&amp; (year % 100 != 0)) || (year % 400 == 0);</span></span>
-<span id="L15"><span class="lineNum">      15</span>                 :             : }</span>
-<span id="L16"><span class="lineNum">      16</span>                 :             : </span>
-<span id="L17"><span class="lineNum">      17</span>                 :<span class="tlaGNC">         145 : static int days_in_month(int month, int year)</span></span>
-<span id="L18"><span class="lineNum">      18</span>                 :             : {</span>
-<span id="L19"><span class="lineNum">      19</span>                 :             :         static char month_days[] = {</span>
-<span id="L20"><span class="lineNum">      20</span>                 :             :                 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31,</span>
-<span id="L21"><span class="lineNum">      21</span>                 :             :         };</span>
-<span id="L22"><span class="lineNum">      22</span>                 :             : </span>
-<span id="L23"><span class="lineNum">      23</span>                 :             :         /* we may need to update this in the year 4000, pending a</span>
-<span id="L24"><span class="lineNum">      24</span>                 :             :          * decision on whether or not it's a leap year */</span>
-<span id="L25"><span class="lineNum">      25</span>                 :<span class="tlaGNC">         145 :         if (month == 1)</span></span>
-<span id="L26"><span class="lineNum">      26</span>                 :<span class="tlaGNC">          15 :                 return is_leap_year(year) ? 29 : 28;</span></span>
-<span id="L27"><span class="lineNum">      27</span>                 :             : </span>
-<span id="L28"><span class="lineNum">      28</span>                 :<span class="tlaGNC">         130 :         return month_days[month];</span></span>
-<span id="L29"><span class="lineNum">      29</span>                 :             : }</span>
-<span id="L30"><span class="lineNum">      30</span>                 :             : </span>
-<span id="L31"><span class="lineNum">      31</span>                 :             : static const int days_per_month[2][13] =</span>
-<span id="L32"><span class="lineNum">      32</span>                 :             :         {{0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334, 365},</span>
-<span id="L33"><span class="lineNum">      33</span>                 :             :          {0, 31, 60, 91, 121, 152, 182, 213, 244, 274, 305, 335, 366}};</span>
-<span id="L34"><span class="lineNum">      34</span>                 :             : </span>
-<span id="L35"><span class="lineNum">      35</span>                 :             : #define SECS_PER_MIN 60</span>
-<span id="L36"><span class="lineNum">      36</span>                 :             : #define SECS_PER_HOUR (SECS_PER_MIN*60)</span>
-<span id="L37"><span class="lineNum">      37</span>                 :             : #define SECS_PER_DAY (24*SECS_PER_HOUR)</span>
-<span id="L38"><span class="lineNum">      38</span>                 :             : #define DAYS_PER_YEAR 365</span>
-<span id="L39"><span class="lineNum">      39</span>                 :<span class="tlaGNC">          75 : struct tm *gmtime_r(const time_t *timep, struct tm *result)</span></span>
-<span id="L40"><span class="lineNum">      40</span>                 :             : {</span>
-<span id="L41"><span class="lineNum">      41</span>                 :             :         int i;</span>
-<span id="L42"><span class="lineNum">      42</span>                 :             :         int Y;</span>
-<span id="L43"><span class="lineNum">      43</span>                 :             :         int M;</span>
-<span id="L44"><span class="lineNum">      44</span>                 :             :         int D;</span>
-<span id="L45"><span class="lineNum">      45</span>                 :             :         int h;</span>
-<span id="L46"><span class="lineNum">      46</span>                 :             :         int m;</span>
-<span id="L47"><span class="lineNum">      47</span>                 :             :         int s;</span>
-<span id="L48"><span class="lineNum">      48</span>                 :             : </span>
-<span id="L49"><span class="lineNum">      49</span>                 :<span class="tlaGNC">          75 :         D = *timep / SECS_PER_DAY;</span></span>
-<span id="L50"><span class="lineNum">      50</span>                 :<span class="tlaGNC">          75 :         s = *timep % SECS_PER_DAY;</span></span>
-<span id="L51"><span class="lineNum">      51</span>                 :<span class="tlaGNC">          75 :         m = s / 60;</span></span>
-<span id="L52"><span class="lineNum">      52</span>                 :<span class="tlaGNC">          75 :         h = m / 60;</span></span>
-<span id="L53"><span class="lineNum">      53</span>                 :<span class="tlaGNC">          75 :         m %= 60;</span></span>
-<span id="L54"><span class="lineNum">      54</span>                 :<span class="tlaGNC">          75 :         s %= 60;</span></span>
-<span id="L55"><span class="lineNum">      55</span>                 :             : </span>
-<span id="L56"><span class="lineNum">      56</span>                 :             :         /*</span>
-<span id="L57"><span class="lineNum">      57</span>                 :             :          * Work out the year. We subtract one day for every four years</span>
-<span id="L58"><span class="lineNum">      58</span>                 :             :          * and every 400 years after 1969. However as leap years don't</span>
-<span id="L59"><span class="lineNum">      59</span>                 :             :          * occur every 100 years we add one day back to counteract the</span>
-<span id="L60"><span class="lineNum">      60</span>                 :             :          * the subtraction for every 4 years.</span>
-<span id="L61"><span class="lineNum">      61</span>                 :             :          */</span>
-<span id="L62"><span class="lineNum">      62</span>                 :<span class="tlaGNC">          75 :         Y = (D - (1+D/365)/4 + (69+D/365)/100 - (369+D/365)/400)/365;</span></span>
-<span id="L63"><span class="lineNum">      63</span>                 :             : </span>
-<span id="L64"><span class="lineNum">      64</span>                 :             :         /*</span>
-<span id="L65"><span class="lineNum">      65</span>                 :             :          * Remember we're doing integer arithmetic here so</span>
-<span id="L66"><span class="lineNum">      66</span>                 :             :          * leap_years(Y+1970) - leap_years(1970) != leap_years(Y)</span>
-<span id="L67"><span class="lineNum">      67</span>                 :             :          */</span>
-<span id="L68"><span class="lineNum">      68</span>                 :<span class="tlaGNC">          75 :         D = D - Y*365 - (leap_years(Y+1970) - leap_years(1970)) + 1;</span></span>
-<span id="L69"><span class="lineNum">      69</span>                 :<span class="tlaGNC">          75 :         Y += 1970;</span></span>
-<span id="L70"><span class="lineNum">      70</span>                 :             : </span>
-<span id="L71"><span class="lineNum">      71</span>                 :<span class="tlaGNC">          75 :         M = 0;</span></span>
-<span id="L72"><span class="lineNum">      72</span>                 :<span class="tlaGNC">         590 :         for (i = 0; i &lt; 13; i++)</span></span>
-<span id="L73"><span class="lineNum">      73</span>                 :<span class="tlaGNC">         590 :                 if (D &lt;= days_per_month[is_leap_year(Y) ? 1 : 0][i]) {</span></span>
-<span id="L74"><span class="lineNum">      74</span>                 :<span class="tlaGNC">          75 :                         M = i;</span></span>
-<span id="L75"><span class="lineNum">      75</span>                 :<span class="tlaGNC">          75 :                         break;</span></span>
-<span id="L76"><span class="lineNum">      76</span>                 :             :                 }</span>
-<span id="L77"><span class="lineNum">      77</span>                 :             : </span>
-<span id="L78"><span class="lineNum">      78</span>                 :<span class="tlaGNC">          75 :         D -= days_per_month[is_leap_year(Y)][M-1];</span></span>
-<span id="L79"><span class="lineNum">      79</span>                 :<span class="tlaGNC">          75 :         result-&gt;tm_year = Y;</span></span>
-<span id="L80"><span class="lineNum">      80</span>                 :<span class="tlaGNC">          75 :         result-&gt;tm_mon = M - 1;</span></span>
-<span id="L81"><span class="lineNum">      81</span>                 :<span class="tlaGNC">          75 :         result-&gt;tm_mday = D;</span></span>
-<span id="L82"><span class="lineNum">      82</span>                 :<span class="tlaGNC">          75 :         result-&gt;tm_hour = h;</span></span>
-<span id="L83"><span class="lineNum">      83</span>                 :<span class="tlaGNC">          75 :         result-&gt;tm_min = m;</span></span>
-<span id="L84"><span class="lineNum">      84</span>                 :<span class="tlaGNC">          75 :         result-&gt;tm_sec = s;</span></span>
-<span id="L85"><span class="lineNum">      85</span>                 :<span class="tlaGNC">          75 :         return result;</span></span>
-<span id="L86"><span class="lineNum">      86</span>                 :             : }</span>
-<span id="L87"><span class="lineNum">      87</span>                 :             : </span>
-<span id="L88"><span class="lineNum">      88</span>                 :<span class="tlaGNC">          85 : time_t mktime(struct tm *tm)</span></span>
-<span id="L89"><span class="lineNum">      89</span>                 :             : {</span>
-<span id="L90"><span class="lineNum">      90</span>                 :             :         unsigned long year, month, mday, hour, minute, second, d;</span>
-<span id="L91"><span class="lineNum">      91</span>                 :             :         static const unsigned long sec_in_400_years =</span>
-<span id="L92"><span class="lineNum">      92</span>                 :             :                 ((3903ul * 365) + (97 * 366)) * 24 * 60 * 60;</span>
-<span id="L93"><span class="lineNum">      93</span>                 :             : </span>
-<span id="L94"><span class="lineNum">      94</span>                 :<span class="tlaGNC">          85 :         second = tm-&gt;tm_sec;</span></span>
-<span id="L95"><span class="lineNum">      95</span>                 :<span class="tlaGNC">          85 :         minute = tm-&gt;tm_min;</span></span>
-<span id="L96"><span class="lineNum">      96</span>                 :<span class="tlaGNC">          85 :         hour = tm-&gt;tm_hour;</span></span>
-<span id="L97"><span class="lineNum">      97</span>                 :<span class="tlaGNC">          85 :         mday = tm-&gt;tm_mday;</span></span>
-<span id="L98"><span class="lineNum">      98</span>                 :<span class="tlaGNC">          85 :         month = tm-&gt;tm_mon;</span></span>
-<span id="L99"><span class="lineNum">      99</span>                 :<span class="tlaGNC">          85 :         year = tm-&gt;tm_year;</span></span>
-<span id="L100"><span class="lineNum">     100</span>                 :             : </span>
-<span id="L101"><span class="lineNum">     101</span>                 :             :         /* There are the same number of seconds in any 400-year block; this</span>
-<span id="L102"><span class="lineNum">     102</span>                 :             :          * limits the iterations in the loop below */</span>
-<span id="L103"><span class="lineNum">     103</span>                 :<span class="tlaGNC">          85 :         year += 400 * (second / sec_in_400_years);</span></span>
-<span id="L104"><span class="lineNum">     104</span>                 :<span class="tlaGNC">          85 :         second = second % sec_in_400_years;</span></span>
-<span id="L105"><span class="lineNum">     105</span>                 :             : </span>
-<span id="L106"><span class="lineNum">     106</span>                 :<span class="tlaGNC">          85 :         if (second &gt;= 60) {</span></span>
-<span id="L107"><span class="lineNum">     107</span>                 :<span class="tlaGNC">          10 :                 minute += second / 60;</span></span>
-<span id="L108"><span class="lineNum">     108</span>                 :<span class="tlaGNC">          10 :                 second = second % 60;</span></span>
-<span id="L109"><span class="lineNum">     109</span>                 :             :         }</span>
-<span id="L110"><span class="lineNum">     110</span>                 :             : </span>
-<span id="L111"><span class="lineNum">     111</span>                 :<span class="tlaGNC">          85 :         if (minute &gt;= 60) {</span></span>
-<span id="L112"><span class="lineNum">     112</span>                 :<span class="tlaGNC">           5 :                 hour += minute / 60;</span></span>
-<span id="L113"><span class="lineNum">     113</span>                 :<span class="tlaGNC">           5 :                 minute = minute % 60;</span></span>
-<span id="L114"><span class="lineNum">     114</span>                 :             :         }</span>
-<span id="L115"><span class="lineNum">     115</span>                 :             : </span>
-<span id="L116"><span class="lineNum">     116</span>                 :<span class="tlaGNC">          85 :         if (hour &gt;= 24) {</span></span>
-<span id="L117"><span class="lineNum">     117</span>                 :<span class="tlaGNC">           5 :                 mday += hour / 24;</span></span>
-<span id="L118"><span class="lineNum">     118</span>                 :<span class="tlaGNC">           5 :                 hour = hour % 24;</span></span>
-<span id="L119"><span class="lineNum">     119</span>                 :             :         }</span>
-<span id="L120"><span class="lineNum">     120</span>                 :             : </span>
-<span id="L121"><span class="lineNum">     121</span>                 :<span class="tlaGNC">         145 :         for (d = days_in_month(month, year); mday &gt; d;</span></span>
-<span id="L122"><span class="lineNum">     122</span>                 :<span class="tlaGNC">          60 :                         d = days_in_month(month, year)) {</span></span>
-<span id="L123"><span class="lineNum">     123</span>                 :<span class="tlaGNC">          60 :                 month++;</span></span>
-<span id="L124"><span class="lineNum">     124</span>                 :<span class="tlaGNC">          60 :                 if (month &gt; 11) {</span></span>
-<span id="L125"><span class="lineNum">     125</span>                 :<span class="tlaGNC">           5 :                         month = 0;</span></span>
-<span id="L126"><span class="lineNum">     126</span>                 :<span class="tlaGNC">           5 :                         year++;</span></span>
-<span id="L127"><span class="lineNum">     127</span>                 :             :                 }</span>
-<span id="L128"><span class="lineNum">     128</span>                 :<span class="tlaGNC">          60 :                 mday -= d;</span></span>
-<span id="L129"><span class="lineNum">     129</span>                 :             :         }</span>
-<span id="L130"><span class="lineNum">     130</span>                 :             : </span>
-<span id="L131"><span class="lineNum">     131</span>                 :<span class="tlaGNC">          85 :         tm-&gt;tm_year = year;</span></span>
-<span id="L132"><span class="lineNum">     132</span>                 :<span class="tlaGNC">          85 :         tm-&gt;tm_mon = month;</span></span>
-<span id="L133"><span class="lineNum">     133</span>                 :<span class="tlaGNC">          85 :         tm-&gt;tm_mday = mday;</span></span>
-<span id="L134"><span class="lineNum">     134</span>                 :<span class="tlaGNC">          85 :         tm-&gt;tm_hour = hour;</span></span>
-<span id="L135"><span class="lineNum">     135</span>                 :<span class="tlaGNC">          85 :         tm-&gt;tm_min = minute;</span></span>
-<span id="L136"><span class="lineNum">     136</span>                 :<span class="tlaGNC">          85 :         tm-&gt;tm_sec = second;</span></span>
-<span id="L137"><span class="lineNum">     137</span>                 :             : </span>
-<span id="L138"><span class="lineNum">     138</span>                 :<span class="tlaGNC">          85 :         d = mday;</span></span>
-<span id="L139"><span class="lineNum">     139</span>                 :<span class="tlaGNC">          85 :         d += days_per_month[is_leap_year(year)][month];</span></span>
-<span id="L140"><span class="lineNum">     140</span>                 :<span class="tlaGNC">          85 :         d += (year-1970)*DAYS_PER_YEAR + leap_years(year) - leap_years(1970) - 1;</span></span>
-<span id="L141"><span class="lineNum">     141</span>                 :<span class="tlaGNC">          85 :         return d*SECS_PER_DAY + hour*SECS_PER_HOUR + minute*SECS_PER_MIN + second;</span></span>
-<span id="L142"><span class="lineNum">     142</span>                 :             : }</span>
+<span id="L1"><span class="lineNum">       1</span>              : #include &lt;stdbool.h&gt;</span>
+<span id="L2"><span class="lineNum">       2</span>              : #include &lt;time.h&gt;</span>
+<span id="L3"><span class="lineNum">       3</span>              : </span>
+<span id="L4"><span class="lineNum">       4</span>              : /*</span>
+<span id="L5"><span class="lineNum">       5</span>              :  * Returns the number of leap years prior to the given year.</span>
+<span id="L6"><span class="lineNum">       6</span>              :  */</span>
+<span id="L7"><span class="lineNum">       7</span> <span class="tlaGNC">         128 : static int leap_years(int year)</span></span>
+<span id="L8"><span class="lineNum">       8</span>              : {</span>
+<span id="L9"><span class="lineNum">       9</span> <span class="tlaGNC">         128 :         return (year-1)/4 + (year-1)/400 - (year-1)/100;</span></span>
+<span id="L10"><span class="lineNum">      10</span>              : }</span>
+<span id="L11"><span class="lineNum">      11</span>              : </span>
+<span id="L12"><span class="lineNum">      12</span> <span class="tlaGNC">         306 : static int is_leap_year(int year)</span></span>
+<span id="L13"><span class="lineNum">      13</span>              : {</span>
+<span id="L14"><span class="lineNum">      14</span> <span class="tlaGNC">         306 :         return ((year % 4 == 0) &amp;&amp; (year % 100 != 0)) || (year % 400 == 0);</span></span>
+<span id="L15"><span class="lineNum">      15</span>              : }</span>
+<span id="L16"><span class="lineNum">      16</span>              : </span>
+<span id="L17"><span class="lineNum">      17</span> <span class="tlaGNC">          58 : static int days_in_month(int month, int year)</span></span>
+<span id="L18"><span class="lineNum">      18</span>              : {</span>
+<span id="L19"><span class="lineNum">      19</span>              :         static char month_days[] = {</span>
+<span id="L20"><span class="lineNum">      20</span>              :                 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31,</span>
+<span id="L21"><span class="lineNum">      21</span>              :         };</span>
+<span id="L22"><span class="lineNum">      22</span>              : </span>
+<span id="L23"><span class="lineNum">      23</span>              :         /* we may need to update this in the year 4000, pending a</span>
+<span id="L24"><span class="lineNum">      24</span>              :          * decision on whether or not it's a leap year */</span>
+<span id="L25"><span class="lineNum">      25</span> <span class="tlaGNC">          58 :         if (month == 1)</span></span>
+<span id="L26"><span class="lineNum">      26</span> <span class="tlaGNC">           6 :                 return is_leap_year(year) ? 29 : 28;</span></span>
+<span id="L27"><span class="lineNum">      27</span>              : </span>
+<span id="L28"><span class="lineNum">      28</span> <span class="tlaGNC">          52 :         return month_days[month];</span></span>
+<span id="L29"><span class="lineNum">      29</span>              : }</span>
+<span id="L30"><span class="lineNum">      30</span>              : </span>
+<span id="L31"><span class="lineNum">      31</span>              : static const int days_per_month[2][13] =</span>
+<span id="L32"><span class="lineNum">      32</span>              :         {{0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334, 365},</span>
+<span id="L33"><span class="lineNum">      33</span>              :          {0, 31, 60, 91, 121, 152, 182, 213, 244, 274, 305, 335, 366}};</span>
+<span id="L34"><span class="lineNum">      34</span>              : </span>
+<span id="L35"><span class="lineNum">      35</span>              : #define SECS_PER_MIN 60</span>
+<span id="L36"><span class="lineNum">      36</span>              : #define SECS_PER_HOUR (SECS_PER_MIN*60)</span>
+<span id="L37"><span class="lineNum">      37</span>              : #define SECS_PER_DAY (24*SECS_PER_HOUR)</span>
+<span id="L38"><span class="lineNum">      38</span>              : #define DAYS_PER_YEAR 365</span>
+<span id="L39"><span class="lineNum">      39</span> <span class="tlaGNC">          30 : struct tm *gmtime_r(const time_t *timep, struct tm *result)</span></span>
+<span id="L40"><span class="lineNum">      40</span>              : {</span>
+<span id="L41"><span class="lineNum">      41</span>              :         int i;</span>
+<span id="L42"><span class="lineNum">      42</span>              :         int Y;</span>
+<span id="L43"><span class="lineNum">      43</span>              :         int M;</span>
+<span id="L44"><span class="lineNum">      44</span>              :         int D;</span>
+<span id="L45"><span class="lineNum">      45</span>              :         int h;</span>
+<span id="L46"><span class="lineNum">      46</span>              :         int m;</span>
+<span id="L47"><span class="lineNum">      47</span>              :         int s;</span>
+<span id="L48"><span class="lineNum">      48</span>              : </span>
+<span id="L49"><span class="lineNum">      49</span> <span class="tlaGNC">          30 :         D = *timep / SECS_PER_DAY;</span></span>
+<span id="L50"><span class="lineNum">      50</span> <span class="tlaGNC">          30 :         s = *timep % SECS_PER_DAY;</span></span>
+<span id="L51"><span class="lineNum">      51</span> <span class="tlaGNC">          30 :         m = s / 60;</span></span>
+<span id="L52"><span class="lineNum">      52</span> <span class="tlaGNC">          30 :         h = m / 60;</span></span>
+<span id="L53"><span class="lineNum">      53</span> <span class="tlaGNC">          30 :         m %= 60;</span></span>
+<span id="L54"><span class="lineNum">      54</span> <span class="tlaGNC">          30 :         s %= 60;</span></span>
+<span id="L55"><span class="lineNum">      55</span>              : </span>
+<span id="L56"><span class="lineNum">      56</span>              :         /*</span>
+<span id="L57"><span class="lineNum">      57</span>              :          * Work out the year. We subtract one day for every four years</span>
+<span id="L58"><span class="lineNum">      58</span>              :          * and every 400 years after 1969. However as leap years don't</span>
+<span id="L59"><span class="lineNum">      59</span>              :          * occur every 100 years we add one day back to counteract the</span>
+<span id="L60"><span class="lineNum">      60</span>              :          * the subtraction for every 4 years.</span>
+<span id="L61"><span class="lineNum">      61</span>              :          */</span>
+<span id="L62"><span class="lineNum">      62</span> <span class="tlaGNC">          30 :         Y = (D - (1+D/365)/4 + (69+D/365)/100 - (369+D/365)/400)/365;</span></span>
+<span id="L63"><span class="lineNum">      63</span>              : </span>
+<span id="L64"><span class="lineNum">      64</span>              :         /*</span>
+<span id="L65"><span class="lineNum">      65</span>              :          * Remember we're doing integer arithmetic here so</span>
+<span id="L66"><span class="lineNum">      66</span>              :          * leap_years(Y+1970) - leap_years(1970) != leap_years(Y)</span>
+<span id="L67"><span class="lineNum">      67</span>              :          */</span>
+<span id="L68"><span class="lineNum">      68</span> <span class="tlaGNC">          30 :         D = D - Y*365 - (leap_years(Y+1970) - leap_years(1970)) + 1;</span></span>
+<span id="L69"><span class="lineNum">      69</span> <span class="tlaGNC">          30 :         Y += 1970;</span></span>
+<span id="L70"><span class="lineNum">      70</span>              : </span>
+<span id="L71"><span class="lineNum">      71</span> <span class="tlaGNC">          30 :         M = 0;</span></span>
+<span id="L72"><span class="lineNum">      72</span> <span class="tlaGNC">         236 :         for (i = 0; i &lt; 13; i++)</span></span>
+<span id="L73"><span class="lineNum">      73</span> <span class="tlaGNC">         236 :                 if (D &lt;= days_per_month[is_leap_year(Y) ? 1 : 0][i]) {</span></span>
+<span id="L74"><span class="lineNum">      74</span> <span class="tlaGNC">          30 :                         M = i;</span></span>
+<span id="L75"><span class="lineNum">      75</span> <span class="tlaGNC">          30 :                         break;</span></span>
+<span id="L76"><span class="lineNum">      76</span>              :                 }</span>
+<span id="L77"><span class="lineNum">      77</span>              : </span>
+<span id="L78"><span class="lineNum">      78</span> <span class="tlaGNC">          30 :         D -= days_per_month[is_leap_year(Y)][M-1];</span></span>
+<span id="L79"><span class="lineNum">      79</span> <span class="tlaGNC">          30 :         result-&gt;tm_year = Y;</span></span>
+<span id="L80"><span class="lineNum">      80</span> <span class="tlaGNC">          30 :         result-&gt;tm_mon = M - 1;</span></span>
+<span id="L81"><span class="lineNum">      81</span> <span class="tlaGNC">          30 :         result-&gt;tm_mday = D;</span></span>
+<span id="L82"><span class="lineNum">      82</span> <span class="tlaGNC">          30 :         result-&gt;tm_hour = h;</span></span>
+<span id="L83"><span class="lineNum">      83</span> <span class="tlaGNC">          30 :         result-&gt;tm_min = m;</span></span>
+<span id="L84"><span class="lineNum">      84</span> <span class="tlaGNC">          30 :         result-&gt;tm_sec = s;</span></span>
+<span id="L85"><span class="lineNum">      85</span> <span class="tlaGNC">          30 :         return result;</span></span>
+<span id="L86"><span class="lineNum">      86</span>              : }</span>
+<span id="L87"><span class="lineNum">      87</span>              : </span>
+<span id="L88"><span class="lineNum">      88</span> <span class="tlaGNC">          34 : time_t mktime(struct tm *tm)</span></span>
+<span id="L89"><span class="lineNum">      89</span>              : {</span>
+<span id="L90"><span class="lineNum">      90</span>              :         unsigned long year, month, mday, hour, minute, second, d;</span>
+<span id="L91"><span class="lineNum">      91</span>              :         static const unsigned long sec_in_400_years =</span>
+<span id="L92"><span class="lineNum">      92</span>              :                 ((3903ul * 365) + (97 * 366)) * 24 * 60 * 60;</span>
+<span id="L93"><span class="lineNum">      93</span>              : </span>
+<span id="L94"><span class="lineNum">      94</span> <span class="tlaGNC">          34 :         second = tm-&gt;tm_sec;</span></span>
+<span id="L95"><span class="lineNum">      95</span> <span class="tlaGNC">          34 :         minute = tm-&gt;tm_min;</span></span>
+<span id="L96"><span class="lineNum">      96</span> <span class="tlaGNC">          34 :         hour = tm-&gt;tm_hour;</span></span>
+<span id="L97"><span class="lineNum">      97</span> <span class="tlaGNC">          34 :         mday = tm-&gt;tm_mday;</span></span>
+<span id="L98"><span class="lineNum">      98</span> <span class="tlaGNC">          34 :         month = tm-&gt;tm_mon;</span></span>
+<span id="L99"><span class="lineNum">      99</span> <span class="tlaGNC">          34 :         year = tm-&gt;tm_year;</span></span>
+<span id="L100"><span class="lineNum">     100</span>              : </span>
+<span id="L101"><span class="lineNum">     101</span>              :         /* There are the same number of seconds in any 400-year block; this</span>
+<span id="L102"><span class="lineNum">     102</span>              :          * limits the iterations in the loop below */</span>
+<span id="L103"><span class="lineNum">     103</span> <span class="tlaGNC">          34 :         year += 400 * (second / sec_in_400_years);</span></span>
+<span id="L104"><span class="lineNum">     104</span> <span class="tlaGNC">          34 :         second = second % sec_in_400_years;</span></span>
+<span id="L105"><span class="lineNum">     105</span>              : </span>
+<span id="L106"><span class="lineNum">     106</span> <span class="tlaGNC">          34 :         if (second &gt;= 60) {</span></span>
+<span id="L107"><span class="lineNum">     107</span> <span class="tlaGNC">           4 :                 minute += second / 60;</span></span>
+<span id="L108"><span class="lineNum">     108</span> <span class="tlaGNC">           4 :                 second = second % 60;</span></span>
+<span id="L109"><span class="lineNum">     109</span>              :         }</span>
+<span id="L110"><span class="lineNum">     110</span>              : </span>
+<span id="L111"><span class="lineNum">     111</span> <span class="tlaGNC">          34 :         if (minute &gt;= 60) {</span></span>
+<span id="L112"><span class="lineNum">     112</span> <span class="tlaGNC">           2 :                 hour += minute / 60;</span></span>
+<span id="L113"><span class="lineNum">     113</span> <span class="tlaGNC">           2 :                 minute = minute % 60;</span></span>
+<span id="L114"><span class="lineNum">     114</span>              :         }</span>
+<span id="L115"><span class="lineNum">     115</span>              : </span>
+<span id="L116"><span class="lineNum">     116</span> <span class="tlaGNC">          34 :         if (hour &gt;= 24) {</span></span>
+<span id="L117"><span class="lineNum">     117</span> <span class="tlaGNC">           2 :                 mday += hour / 24;</span></span>
+<span id="L118"><span class="lineNum">     118</span> <span class="tlaGNC">           2 :                 hour = hour % 24;</span></span>
+<span id="L119"><span class="lineNum">     119</span>              :         }</span>
+<span id="L120"><span class="lineNum">     120</span>              : </span>
+<span id="L121"><span class="lineNum">     121</span> <span class="tlaGNC">          58 :         for (d = days_in_month(month, year); mday &gt; d;</span></span>
+<span id="L122"><span class="lineNum">     122</span> <span class="tlaGNC">          24 :                         d = days_in_month(month, year)) {</span></span>
+<span id="L123"><span class="lineNum">     123</span> <span class="tlaGNC">          24 :                 month++;</span></span>
+<span id="L124"><span class="lineNum">     124</span> <span class="tlaGNC">          24 :                 if (month &gt; 11) {</span></span>
+<span id="L125"><span class="lineNum">     125</span> <span class="tlaGNC">           2 :                         month = 0;</span></span>
+<span id="L126"><span class="lineNum">     126</span> <span class="tlaGNC">           2 :                         year++;</span></span>
+<span id="L127"><span class="lineNum">     127</span>              :                 }</span>
+<span id="L128"><span class="lineNum">     128</span> <span class="tlaGNC">          24 :                 mday -= d;</span></span>
+<span id="L129"><span class="lineNum">     129</span>              :         }</span>
+<span id="L130"><span class="lineNum">     130</span>              : </span>
+<span id="L131"><span class="lineNum">     131</span> <span class="tlaGNC">          34 :         tm-&gt;tm_year = year;</span></span>
+<span id="L132"><span class="lineNum">     132</span> <span class="tlaGNC">          34 :         tm-&gt;tm_mon = month;</span></span>
+<span id="L133"><span class="lineNum">     133</span> <span class="tlaGNC">          34 :         tm-&gt;tm_mday = mday;</span></span>
+<span id="L134"><span class="lineNum">     134</span> <span class="tlaGNC">          34 :         tm-&gt;tm_hour = hour;</span></span>
+<span id="L135"><span class="lineNum">     135</span> <span class="tlaGNC">          34 :         tm-&gt;tm_min = minute;</span></span>
+<span id="L136"><span class="lineNum">     136</span> <span class="tlaGNC">          34 :         tm-&gt;tm_sec = second;</span></span>
+<span id="L137"><span class="lineNum">     137</span>              : </span>
+<span id="L138"><span class="lineNum">     138</span> <span class="tlaGNC">          34 :         d = mday;</span></span>
+<span id="L139"><span class="lineNum">     139</span> <span class="tlaGNC">          34 :         d += days_per_month[is_leap_year(year)][month];</span></span>
+<span id="L140"><span class="lineNum">     140</span> <span class="tlaGNC">          34 :         d += (year-1970)*DAYS_PER_YEAR + leap_years(year) - leap_years(1970) - 1;</span></span>
+<span id="L141"><span class="lineNum">     141</span> <span class="tlaGNC">          34 :         return d*SECS_PER_DAY + hour*SECS_PER_HOUR + minute*SECS_PER_MIN + second;</span></span>
+<span id="L142"><span class="lineNum">     142</span>              : }</span>
         </pre>
               </td>
             </tr>

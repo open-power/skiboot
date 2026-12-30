@@ -19,7 +19,7 @@
                 <table cellpadding=1 border=0 width="100%">
           <tr>
             <td width="10%" class="headerItem">Current view:</td>
-            <td width="10%" class="headerValue"><a href="../../index.html">top level</a> - <a href="index.html">ccan/str</a> - str.c<span style="font-size: 80%;"> (source / <a href="str.c.func-c.html">functions</a>)</span></td>
+            <td width="10%" class="headerValue"><a href="../../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory ccan/str">ccan/str</a> - str.c<span style="font-size: 80%;"> (source / <a href="str.c.func-c.html" title="Click to go to function table">functions</a>)</span></td>
             <td width="5%"></td>
             <td width="5%"></td>
             <td width="5%" class="headerCovTableHead">Coverage</td>
@@ -37,21 +37,12 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-10-16 15:38:54</td>
+            <td class="headerValue">2026-12-30 15:10:12</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
             <td class="headerCovTableEntry">1</td>
             <td class="headerCovTableEntry">1</td>
-          </tr>
-          <tr>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td class="headerItem">Branches:</td>
-            <td class="headerCovTableEntryHi">-</td>
-            <td class="headerCovTableEntry">0</td>
-            <td class="headerCovTableEntry">0</td>
           </tr>
                   <tr><td><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
                 </table>
@@ -67,21 +58,21 @@
             </tr>
             <tr>
               <td>
-<pre class="sourceHeading">             Branch data     Line data    Source code</pre>
+<pre class="sourceHeading">            Line data    Source code</pre>
 <pre class="source">
-<span id="L1"><span class="lineNum">       1</span>                 :             : /* CC0 (Public domain) - see LICENSE file for details */</span>
-<span id="L2"><span class="lineNum">       2</span>                 :             : #include &lt;ccan/str/str.h&gt;</span>
-<span id="L3"><span class="lineNum">       3</span>                 :             : </span>
-<span id="L4"><span class="lineNum">       4</span>                 :<span class="tlaGNC tlaBgGNC">         149 : size_t strcount(const char *haystack, const char *needle)</span></span>
-<span id="L5"><span class="lineNum">       5</span>                 :             : {</span>
-<span id="L6"><span class="lineNum">       6</span>                 :<span class="tlaGNC">         149 :         size_t i = 0, nlen = strlen(needle);</span></span>
-<span id="L7"><span class="lineNum">       7</span>                 :             : </span>
-<span id="L8"><span class="lineNum">       8</span>                 :<span class="tlaGNC">         236 :         while ((haystack = strstr(haystack, needle)) != NULL) {</span></span>
-<span id="L9"><span class="lineNum">       9</span>                 :<span class="tlaGNC">          87 :                 i++;</span></span>
-<span id="L10"><span class="lineNum">      10</span>                 :<span class="tlaGNC">          87 :                 haystack += nlen;</span></span>
-<span id="L11"><span class="lineNum">      11</span>                 :             :         }</span>
-<span id="L12"><span class="lineNum">      12</span>                 :<span class="tlaGNC">         149 :         return i;</span></span>
-<span id="L13"><span class="lineNum">      13</span>                 :             : }</span>
+<span id="L1"><span class="lineNum">       1</span>              : /* CC0 (Public domain) - see LICENSE file for details */</span>
+<span id="L2"><span class="lineNum">       2</span>              : #include &lt;ccan/str/str.h&gt;</span>
+<span id="L3"><span class="lineNum">       3</span>              : </span>
+<span id="L4"><span class="lineNum">       4</span> <span class="tlaGNC">         136 : size_t strcount(const char *haystack, const char *needle)</span></span>
+<span id="L5"><span class="lineNum">       5</span>              : {</span>
+<span id="L6"><span class="lineNum">       6</span> <span class="tlaGNC">         136 :         size_t i = 0, nlen = strlen(needle);</span></span>
+<span id="L7"><span class="lineNum">       7</span>              : </span>
+<span id="L8"><span class="lineNum">       8</span> <span class="tlaGNC">         199 :         while ((haystack = strstr(haystack, needle)) != NULL) {</span></span>
+<span id="L9"><span class="lineNum">       9</span> <span class="tlaGNC">          63 :                 i++;</span></span>
+<span id="L10"><span class="lineNum">      10</span> <span class="tlaGNC">          63 :                 haystack += nlen;</span></span>
+<span id="L11"><span class="lineNum">      11</span>              :         }</span>
+<span id="L12"><span class="lineNum">      12</span> <span class="tlaGNC">         136 :         return i;</span></span>
+<span id="L13"><span class="lineNum">      13</span>              : }</span>
         </pre>
               </td>
             </tr>

@@ -19,7 +19,7 @@
                 <table cellpadding=1 border=0 width="100%">
           <tr>
             <td width="10%" class="headerItem">Current view:</td>
-            <td width="10%" class="headerValue"><a href="../../../index.html">top level</a> - <a href="index.html">external/pflash/common</a> - arch_flash_unknown.c<span style="font-size: 80%;"> (source / <a href="arch_flash_unknown.c.func-c.html">functions</a>)</span></td>
+            <td width="10%" class="headerValue"><a href="../../../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory external/pflash/common">external/pflash/common</a> - arch_flash_unknown.c<span style="font-size: 80%;"> (source / <a href="arch_flash_unknown.c.func-c.html" title="Click to go to function table">functions</a>)</span></td>
             <td width="5%"></td>
             <td width="5%"></td>
             <td width="5%" class="headerCovTableHead">Coverage</td>
@@ -37,21 +37,12 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-10-16 15:38:54</td>
+            <td class="headerValue">2026-12-30 15:10:12</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
             <td class="headerCovTableEntry">2</td>
             <td class="headerCovTableEntry">2</td>
-          </tr>
-          <tr>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td class="headerItem">Branches:</td>
-            <td class="headerCovTableEntryHi">-</td>
-            <td class="headerCovTableEntry">0</td>
-            <td class="headerCovTableEntry">0</td>
           </tr>
                   <tr><td><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
                 </table>
@@ -67,50 +58,50 @@
             </tr>
             <tr>
               <td>
-<pre class="sourceHeading">             Branch data     Line data    Source code</pre>
+<pre class="sourceHeading">            Line data    Source code</pre>
 <pre class="source">
-<span id="L1"><span class="lineNum">       1</span>                 :             : // SPDX-License-Identifier: Apache-2.0</span>
-<span id="L2"><span class="lineNum">       2</span>                 :             : /* Copyright 2013-2017 IBM Corp.</span>
-<span id="L3"><span class="lineNum">       3</span>                 :             :  */</span>
-<span id="L4"><span class="lineNum">       4</span>                 :             : </span>
-<span id="L5"><span class="lineNum">       5</span>                 :             : #include &lt;stdlib.h&gt;</span>
-<span id="L6"><span class="lineNum">       6</span>                 :             : #include &lt;stdio.h&gt;</span>
-<span id="L7"><span class="lineNum">       7</span>                 :             : #include &lt;limits.h&gt;</span>
-<span id="L8"><span class="lineNum">       8</span>                 :             : #include &lt;unistd.h&gt;</span>
-<span id="L9"><span class="lineNum">       9</span>                 :             : #include &lt;dirent.h&gt;</span>
-<span id="L10"><span class="lineNum">      10</span>                 :             : #include &lt;sys/types.h&gt;</span>
-<span id="L11"><span class="lineNum">      11</span>                 :             : #include &lt;sys/stat.h&gt;</span>
-<span id="L12"><span class="lineNum">      12</span>                 :             : #include &lt;fcntl.h&gt;</span>
-<span id="L13"><span class="lineNum">      13</span>                 :             : #include &lt;string.h&gt;</span>
-<span id="L14"><span class="lineNum">      14</span>                 :             : </span>
-<span id="L15"><span class="lineNum">      15</span>                 :             : #include &lt;libflash/file.h&gt;</span>
-<span id="L16"><span class="lineNum">      16</span>                 :             : </span>
-<span id="L17"><span class="lineNum">      17</span>                 :             : #include &quot;arch_flash.h&quot;</span>
-<span id="L18"><span class="lineNum">      18</span>                 :             : </span>
-<span id="L19"><span class="lineNum">      19</span>                 :<span class="tlaGNC tlaBgGNC">          11 : int arch_flash_init(struct blocklevel_device **r_bl, const char *file, bool keep_alive)</span></span>
-<span id="L20"><span class="lineNum">      20</span>                 :             : {</span>
-<span id="L21"><span class="lineNum">      21</span>                 :<span class="tlaGNC">          11 :         int rc;</span></span>
-<span id="L22"><span class="lineNum">      22</span>                 :<span class="tlaGNC">          11 :         struct blocklevel_device *new_bl;</span></span>
-<span id="L23"><span class="lineNum">      23</span>                 :             : </span>
-<span id="L24"><span class="lineNum">      24</span>                 :             :         /* Must have passed through a file to operate on */</span>
-<span id="L25"><span class="lineNum">      25</span>                 :<span class="tlaGNC">          11 :         if (!file) {</span></span>
-<span id="L26"><span class="lineNum">      26</span>                 :<span class="tlaUNC tlaBgUNC">           0 :                 fprintf(stderr, &quot;Cannot operate without a file\n&quot;);</span></span>
-<span id="L27"><span class="lineNum">      27</span>                 :<span class="tlaUNC">           0 :                 return -1;</span></span>
-<span id="L28"><span class="lineNum">      28</span>                 :             :         }</span>
-<span id="L29"><span class="lineNum">      29</span>                 :             : </span>
-<span id="L30"><span class="lineNum">      30</span>                 :<span class="tlaGNC tlaBgGNC">          11 :         rc = file_init_path(file, NULL, keep_alive, &amp;new_bl);</span></span>
-<span id="L31"><span class="lineNum">      31</span>                 :<span class="tlaGNC">          11 :         if (rc)</span></span>
-<span id="L32"><span class="lineNum">      32</span>                 :             :                 return -1;</span>
-<span id="L33"><span class="lineNum">      33</span>                 :             : </span>
-<span id="L34"><span class="lineNum">      34</span>                 :<span class="tlaGNC">          11 :         *r_bl = new_bl;</span></span>
-<span id="L35"><span class="lineNum">      35</span>                 :<span class="tlaGNC">          11 :         return 0;</span></span>
-<span id="L36"><span class="lineNum">      36</span>                 :             : }</span>
-<span id="L37"><span class="lineNum">      37</span>                 :             : </span>
-<span id="L38"><span class="lineNum">      38</span>                 :<span class="tlaGNC">          11 : void arch_flash_close(struct blocklevel_device *bl, const char *file)</span></span>
-<span id="L39"><span class="lineNum">      39</span>                 :             : {</span>
-<span id="L40"><span class="lineNum">      40</span>                 :<span class="tlaGNC">          11 :         (void)file;</span></span>
-<span id="L41"><span class="lineNum">      41</span>                 :<span class="tlaGNC">          11 :         file_exit_close(bl);</span></span>
-<span id="L42"><span class="lineNum">      42</span>                 :<span class="tlaGNC">          11 : }</span></span>
+<span id="L1"><span class="lineNum">       1</span>              : // SPDX-License-Identifier: Apache-2.0</span>
+<span id="L2"><span class="lineNum">       2</span>              : /* Copyright 2013-2017 IBM Corp.</span>
+<span id="L3"><span class="lineNum">       3</span>              :  */</span>
+<span id="L4"><span class="lineNum">       4</span>              : </span>
+<span id="L5"><span class="lineNum">       5</span>              : #include &lt;stdlib.h&gt;</span>
+<span id="L6"><span class="lineNum">       6</span>              : #include &lt;stdio.h&gt;</span>
+<span id="L7"><span class="lineNum">       7</span>              : #include &lt;limits.h&gt;</span>
+<span id="L8"><span class="lineNum">       8</span>              : #include &lt;unistd.h&gt;</span>
+<span id="L9"><span class="lineNum">       9</span>              : #include &lt;dirent.h&gt;</span>
+<span id="L10"><span class="lineNum">      10</span>              : #include &lt;sys/types.h&gt;</span>
+<span id="L11"><span class="lineNum">      11</span>              : #include &lt;sys/stat.h&gt;</span>
+<span id="L12"><span class="lineNum">      12</span>              : #include &lt;fcntl.h&gt;</span>
+<span id="L13"><span class="lineNum">      13</span>              : #include &lt;string.h&gt;</span>
+<span id="L14"><span class="lineNum">      14</span>              : </span>
+<span id="L15"><span class="lineNum">      15</span>              : #include &lt;libflash/file.h&gt;</span>
+<span id="L16"><span class="lineNum">      16</span>              : </span>
+<span id="L17"><span class="lineNum">      17</span>              : #include &quot;arch_flash.h&quot;</span>
+<span id="L18"><span class="lineNum">      18</span>              : </span>
+<span id="L19"><span class="lineNum">      19</span> <span class="tlaGNC">          11 : int arch_flash_init(struct blocklevel_device **r_bl, const char *file, bool keep_alive)</span></span>
+<span id="L20"><span class="lineNum">      20</span>              : {</span>
+<span id="L21"><span class="lineNum">      21</span> <span class="tlaGNC">          11 :         int rc;</span></span>
+<span id="L22"><span class="lineNum">      22</span> <span class="tlaGNC">          11 :         struct blocklevel_device *new_bl;</span></span>
+<span id="L23"><span class="lineNum">      23</span>              : </span>
+<span id="L24"><span class="lineNum">      24</span>              :         /* Must have passed through a file to operate on */</span>
+<span id="L25"><span class="lineNum">      25</span> <span class="tlaGNC">          11 :         if (!file) {</span></span>
+<span id="L26"><span class="lineNum">      26</span> <span class="tlaUNC">           0 :                 fprintf(stderr, &quot;Cannot operate without a file\n&quot;);</span></span>
+<span id="L27"><span class="lineNum">      27</span> <span class="tlaUNC">           0 :                 return -1;</span></span>
+<span id="L28"><span class="lineNum">      28</span>              :         }</span>
+<span id="L29"><span class="lineNum">      29</span>              : </span>
+<span id="L30"><span class="lineNum">      30</span> <span class="tlaGNC">          11 :         rc = file_init_path(file, NULL, keep_alive, &amp;new_bl);</span></span>
+<span id="L31"><span class="lineNum">      31</span> <span class="tlaGNC">          11 :         if (rc)</span></span>
+<span id="L32"><span class="lineNum">      32</span>              :                 return -1;</span>
+<span id="L33"><span class="lineNum">      33</span>              : </span>
+<span id="L34"><span class="lineNum">      34</span> <span class="tlaGNC">          11 :         *r_bl = new_bl;</span></span>
+<span id="L35"><span class="lineNum">      35</span> <span class="tlaGNC">          11 :         return 0;</span></span>
+<span id="L36"><span class="lineNum">      36</span>              : }</span>
+<span id="L37"><span class="lineNum">      37</span>              : </span>
+<span id="L38"><span class="lineNum">      38</span> <span class="tlaGNC">          11 : void arch_flash_close(struct blocklevel_device *bl, const char *file)</span></span>
+<span id="L39"><span class="lineNum">      39</span>              : {</span>
+<span id="L40"><span class="lineNum">      40</span> <span class="tlaGNC">          11 :         (void)file;</span></span>
+<span id="L41"><span class="lineNum">      41</span> <span class="tlaGNC">          11 :         file_exit_close(bl);</span></span>
+<span id="L42"><span class="lineNum">      42</span> <span class="tlaGNC">          11 : }</span></span>
         </pre>
               </td>
             </tr>

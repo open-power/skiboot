@@ -5,13 +5,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>skiboot-6.3-rc1 &#8212; skiboot 0c32c70
+    <title>skiboot-6.3-rc1 &#8212; skiboot 3b04e82
  documentation</title>
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
-    <link rel="stylesheet" type="text/css" href="../_static/classic.css?v=514cf933" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css?v=2bf1fcf8" />
     
-    <script src="../_static/documentation_options.js?v=45ed3787"></script>
-    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/documentation_options.js?v=41992943"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     
     <link rel="index" title="Index" href="../genindex.html" />
@@ -19,7 +19,7 @@
     <link rel="next" title="skiboot-6.3-rc2" href="skiboot-6.3-rc2.html" />
     <link rel="prev" title="skiboot-6.3" href="skiboot-6.3.html" /> 
   </head><body>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -31,7 +31,7 @@
         <li class="right" >
           <a href="skiboot-6.3.html" title="skiboot-6.3"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">skiboot 0c32c70
+        <li class="nav-item nav-item-0"><a href="../index.html">skiboot 3b04e82
  documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Release Notes</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">skiboot-6.3-rc1</a></li> 
@@ -294,10 +294,10 @@ retry during OPAL boot.</p>
 </li>
 <li><p>hdata/memory: Fix warning message</p>
 <p>Even though we added memory to device tree, we are getting below warning.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span>   <span class="mf">57.136949696</span><span class="p">,</span><span class="mi">3</span><span class="p">]</span> <span class="n">Unable</span> <span class="n">to</span> <span class="n">use</span> <span class="n">memory</span> <span class="nb">range</span> <span class="mi">0</span> <span class="kn">from</span> <span class="nn">MSAREA</span> <span class="mi">0</span>
-<span class="p">[</span>   <span class="mf">57.137049753</span><span class="p">,</span><span class="mi">3</span><span class="p">]</span> <span class="n">Unable</span> <span class="n">to</span> <span class="n">use</span> <span class="n">memory</span> <span class="nb">range</span> <span class="mi">0</span> <span class="kn">from</span> <span class="nn">MSAREA</span> <span class="mi">1</span>
-<span class="p">[</span>   <span class="mf">57.137152335</span><span class="p">,</span><span class="mi">3</span><span class="p">]</span> <span class="n">Unable</span> <span class="n">to</span> <span class="n">use</span> <span class="n">memory</span> <span class="nb">range</span> <span class="mi">0</span> <span class="kn">from</span> <span class="nn">MSAREA</span> <span class="mi">2</span>
-<span class="p">[</span>   <span class="mf">57.137251218</span><span class="p">,</span><span class="mi">3</span><span class="p">]</span> <span class="n">Unable</span> <span class="n">to</span> <span class="n">use</span> <span class="n">memory</span> <span class="nb">range</span> <span class="mi">0</span> <span class="kn">from</span> <span class="nn">MSAREA</span> <span class="mi">3</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span>   <span class="mf">57.136949696</span><span class="p">,</span><span class="mi">3</span><span class="p">]</span> <span class="n">Unable</span> <span class="n">to</span> <span class="n">use</span> <span class="n">memory</span> <span class="nb">range</span> <span class="mi">0</span> <span class="kn">from</span><span class="w"> </span><span class="nn">MSAREA</span> <span class="mi">0</span>
+<span class="p">[</span>   <span class="mf">57.137049753</span><span class="p">,</span><span class="mi">3</span><span class="p">]</span> <span class="n">Unable</span> <span class="n">to</span> <span class="n">use</span> <span class="n">memory</span> <span class="nb">range</span> <span class="mi">0</span> <span class="kn">from</span><span class="w"> </span><span class="nn">MSAREA</span> <span class="mi">1</span>
+<span class="p">[</span>   <span class="mf">57.137152335</span><span class="p">,</span><span class="mi">3</span><span class="p">]</span> <span class="n">Unable</span> <span class="n">to</span> <span class="n">use</span> <span class="n">memory</span> <span class="nb">range</span> <span class="mi">0</span> <span class="kn">from</span><span class="w"> </span><span class="nn">MSAREA</span> <span class="mi">2</span>
+<span class="p">[</span>   <span class="mf">57.137251218</span><span class="p">,</span><span class="mi">3</span><span class="p">]</span> <span class="n">Unable</span> <span class="n">to</span> <span class="n">use</span> <span class="n">memory</span> <span class="nb">range</span> <span class="mi">0</span> <span class="kn">from</span><span class="w"> </span><span class="nn">MSAREA</span> <span class="mi">3</span>
 </pre></div>
 </div>
 </li>
@@ -836,7 +836,7 @@ misleading errors like:</p>
 <span class="n">WARNING</span><span class="p">:</span> <span class="mi">1</span><span class="p">:</span> <span class="p">(</span><span class="mi">1</span><span class="p">):</span> <span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">0</span><span class="p">]:</span> <span class="n">Invalid</span><span class="o">/</span><span class="n">unsupported</span> <span class="n">instr</span> <span class="mh">0x00000000</span><span class="p">[</span><span class="n">INVALID</span><span class="p">]</span>
 <span class="n">WARNING</span><span class="p">:</span> <span class="mi">1</span><span class="p">:</span> <span class="p">(</span><span class="mi">1</span><span class="p">):</span>  <span class="n">PC</span><span class="p">(</span><span class="n">EA</span><span class="p">):</span> <span class="mh">0x0000000000000E40</span> <span class="n">PC</span><span class="p">(</span><span class="n">RA</span><span class="p">):</span><span class="mh">0x0000000000000E40</span> <span class="n">MSR</span><span class="p">:</span> <span class="mh">0x9000000000000000</span> <span class="n">LR</span><span class="p">:</span> <span class="mh">0x0000000000000000</span>
 <span class="n">WARNING</span><span class="p">:</span> <span class="mi">1</span><span class="p">:</span> <span class="p">(</span><span class="mi">1</span><span class="p">):</span>  <span class="n">numInstructions</span> <span class="o">=</span> <span class="mi">1</span>
-<span class="n">WARNING</span><span class="p">:</span> <span class="mi">1</span><span class="p">:</span> <span class="p">(</span><span class="mi">1</span><span class="p">):</span> <span class="n">Interrupt</span> <span class="n">to</span> <span class="mh">0x0000000000000E40</span> <span class="kn">from</span> <span class="mh">0x0000000000000E40</span>
+<span class="n">WARNING</span><span class="p">:</span> <span class="mi">1</span><span class="p">:</span> <span class="p">(</span><span class="mi">1</span><span class="p">):</span> <span class="n">Interrupt</span> <span class="n">to</span> <span class="mh">0x0000000000000E40</span> <span class="kn">from</span><span class="w"> </span><span class="mh">0x0000000000000E40</span>
 <span class="n">INFO</span><span class="p">:</span> <span class="mi">1</span><span class="p">:</span> <span class="p">(</span><span class="mi">2</span><span class="p">):</span> <span class="o">**</span> <span class="n">Execution</span> <span class="n">stopped</span><span class="p">:</span> <span class="n">Continuous</span> <span class="n">Interrupt</span><span class="p">,</span> <span class="n">Instruction</span> <span class="n">caused</span> <span class="n">exception</span><span class="p">,</span>  <span class="o">**</span>
 </pre></div>
 </div>
@@ -932,7 +932,7 @@ out” to support reading the “valid” data from existing PNOR images.</p>
           </div>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
   <div>
     <h3><a href="../index.html">Table of Contents</a></h3>
@@ -982,7 +982,7 @@ out” to support reading the “valid” data from existing PNOR images.</p>
             rel="nofollow">Show Source</a></li>
     </ul>
    </div>
-<div id="searchbox" style="display: none" role="search">
+<search id="searchbox" style="display: none" role="search">
   <h3 id="searchlabel">Quick search</h3>
     <div class="searchformwrapper">
     <form class="search" action="../search.html" method="get">
@@ -990,13 +990,13 @@ out” to support reading the “valid” data from existing PNOR images.</p>
       <input type="submit" value="Go" />
     </form>
     </div>
-</div>
+</search>
 <script>document.getElementById('searchbox').style.display = "block"</script>
         </div>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -1008,7 +1008,7 @@ out” to support reading the “valid” data from existing PNOR images.</p>
         <li class="right" >
           <a href="skiboot-6.3.html" title="skiboot-6.3"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">skiboot 0c32c70
+        <li class="nav-item nav-item-0"><a href="../index.html">skiboot 3b04e82
  documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Release Notes</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">skiboot-6.3-rc1</a></li> 
@@ -1016,7 +1016,7 @@ out” to support reading the “valid” data from existing PNOR images.</p>
     </div>
     <div class="footer" role="contentinfo">
     &#169; Copyright 2016-2017, IBM, others.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
     </div>
   </body>
 </html>

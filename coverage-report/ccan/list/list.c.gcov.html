@@ -19,7 +19,7 @@
                 <table cellpadding=1 border=0 width="100%">
           <tr>
             <td width="10%" class="headerItem">Current view:</td>
-            <td width="10%" class="headerValue"><a href="../../index.html">top level</a> - <a href="index.html">ccan/list</a> - list.c<span style="font-size: 80%;"> (source / <a href="list.c.func-c.html">functions</a>)</span></td>
+            <td width="10%" class="headerValue"><a href="../../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory ccan/list">ccan/list</a> - list.c<span style="font-size: 80%;"> (source / <a href="list.c.func-c.html" title="Click to go to function table">functions</a>)</span></td>
             <td width="5%"></td>
             <td width="5%"></td>
             <td width="5%" class="headerCovTableHead">Coverage</td>
@@ -37,21 +37,12 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-10-16 15:38:54</td>
+            <td class="headerValue">2026-12-30 15:10:12</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
             <td class="headerCovTableEntry">3</td>
             <td class="headerCovTableEntry">3</td>
-          </tr>
-          <tr>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td class="headerItem">Branches:</td>
-            <td class="headerCovTableEntryHi">-</td>
-            <td class="headerCovTableEntry">0</td>
-            <td class="headerCovTableEntry">0</td>
           </tr>
                   <tr><td><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
                 </table>
@@ -67,51 +58,51 @@
             </tr>
             <tr>
               <td>
-<pre class="sourceHeading">             Branch data     Line data    Source code</pre>
+<pre class="sourceHeading">            Line data    Source code</pre>
 <pre class="source">
-<span id="L1"><span class="lineNum">       1</span>                 :             : /* Licensed under BSD-MIT - see LICENSE file for details */</span>
-<span id="L2"><span class="lineNum">       2</span>                 :             : #include &lt;stdio.h&gt;</span>
-<span id="L3"><span class="lineNum">       3</span>                 :             : #include &lt;stdlib.h&gt;</span>
-<span id="L4"><span class="lineNum">       4</span>                 :             : #include &quot;list.h&quot;</span>
-<span id="L5"><span class="lineNum">       5</span>                 :             : </span>
-<span id="L6"><span class="lineNum">       6</span>                 :<span class="tlaGNC tlaBgGNC">          70 : static void *corrupt(const char *abortstr,</span></span>
-<span id="L7"><span class="lineNum">       7</span>                 :             :                      const struct list_node *head,</span>
-<span id="L8"><span class="lineNum">       8</span>                 :             :                      const struct list_node *node,</span>
-<span id="L9"><span class="lineNum">       9</span>                 :             :                      unsigned int count)</span>
-<span id="L10"><span class="lineNum">      10</span>                 :             : {</span>
-<span id="L11"><span class="lineNum">      11</span>                 :<span class="tlaGNC">          70 :         if (abortstr) {</span></span>
-<span id="L12"><span class="lineNum">      12</span>                 :<span class="tlaGNC">          40 :                 fprintf(stderr,</span></span>
-<span id="L13"><span class="lineNum">      13</span>                 :             :                         &quot;%s: prev corrupt in node %p (%u) of %p\n&quot;,</span>
-<span id="L14"><span class="lineNum">      14</span>                 :             :                         abortstr, node, count, head);</span>
-<span id="L15"><span class="lineNum">      15</span>                 :<span class="tlaGNC">          40 :                 abort();</span></span>
-<span id="L16"><span class="lineNum">      16</span>                 :             :         }</span>
-<span id="L17"><span class="lineNum">      17</span>                 :<span class="tlaGNC">          30 :         return NULL;</span></span>
-<span id="L18"><span class="lineNum">      18</span>                 :             : }</span>
-<span id="L19"><span class="lineNum">      19</span>                 :             : </span>
-<span id="L20"><span class="lineNum">      20</span>                 :<span class="tlaGNC">        3260 : struct list_node *list_check_node(const struct list_node *node,</span></span>
-<span id="L21"><span class="lineNum">      21</span>                 :             :                                   const char *abortstr)</span>
-<span id="L22"><span class="lineNum">      22</span>                 :             : {</span>
-<span id="L23"><span class="lineNum">      23</span>                 :<span class="tlaUNC tlaBgUNC">           0 :         const struct list_node *p, *n;</span></span>
-<span id="L24"><span class="lineNum">      24</span>                 :<span class="tlaGNC tlaBgGNC">        3260 :         int count = 0;</span></span>
-<span id="L25"><span class="lineNum">      25</span>                 :             : </span>
-<span id="L26"><span class="lineNum">      26</span>                 :<span class="tlaGNC">        8290 :         for (p = node, n = node-&gt;next; n != node; p = n, n = n-&gt;next) {</span></span>
-<span id="L27"><span class="lineNum">      27</span>                 :<span class="tlaGNC">        5050 :                 count++;</span></span>
-<span id="L28"><span class="lineNum">      28</span>                 :<span class="tlaGNC">        5050 :                 if (n-&gt;prev != p)</span></span>
-<span id="L29"><span class="lineNum">      29</span>                 :<span class="tlaGNC">          20 :                         return corrupt(abortstr, node, n, count);</span></span>
-<span id="L30"><span class="lineNum">      30</span>                 :             :         }</span>
-<span id="L31"><span class="lineNum">      31</span>                 :             :         /* Check prev on head node. */</span>
-<span id="L32"><span class="lineNum">      32</span>                 :<span class="tlaGNC">        3240 :         if (node-&gt;prev != p)</span></span>
-<span id="L33"><span class="lineNum">      33</span>                 :<span class="tlaGNC">          50 :                 return corrupt(abortstr, node, node, 0);</span></span>
-<span id="L34"><span class="lineNum">      34</span>                 :             : </span>
-<span id="L35"><span class="lineNum">      35</span>                 :<span class="tlaGNC">        3190 :         return (struct list_node *)node;</span></span>
-<span id="L36"><span class="lineNum">      36</span>                 :             : }</span>
-<span id="L37"><span class="lineNum">      37</span>                 :             : </span>
-<span id="L38"><span class="lineNum">      38</span>                 :<span class="tlaGNC">        2630 : struct list_head *list_check(const struct list_head *h, const char *abortstr)</span></span>
-<span id="L39"><span class="lineNum">      39</span>                 :             : {</span>
-<span id="L40"><span class="lineNum">      40</span>                 :<span class="tlaGNC">        2630 :         if (!list_check_node(&amp;h-&gt;n, abortstr))</span></span>
-<span id="L41"><span class="lineNum">      41</span>                 :<span class="tlaGNC">          20 :                 return NULL;</span></span>
-<span id="L42"><span class="lineNum">      42</span>                 :<span class="tlaGNC">        2580 :         return (struct list_head *)h;</span></span>
-<span id="L43"><span class="lineNum">      43</span>                 :             : }</span>
+<span id="L1"><span class="lineNum">       1</span>              : /* Licensed under BSD-MIT - see LICENSE file for details */</span>
+<span id="L2"><span class="lineNum">       2</span>              : #include &lt;stdio.h&gt;</span>
+<span id="L3"><span class="lineNum">       3</span>              : #include &lt;stdlib.h&gt;</span>
+<span id="L4"><span class="lineNum">       4</span>              : #include &quot;list.h&quot;</span>
+<span id="L5"><span class="lineNum">       5</span>              : </span>
+<span id="L6"><span class="lineNum">       6</span> <span class="tlaGNC">          14 : static void *corrupt(const char *abortstr,</span></span>
+<span id="L7"><span class="lineNum">       7</span>              :                      const struct list_node *head,</span>
+<span id="L8"><span class="lineNum">       8</span>              :                      const struct list_node *node,</span>
+<span id="L9"><span class="lineNum">       9</span>              :                      unsigned int count)</span>
+<span id="L10"><span class="lineNum">      10</span>              : {</span>
+<span id="L11"><span class="lineNum">      11</span> <span class="tlaGNC">          14 :         if (abortstr) {</span></span>
+<span id="L12"><span class="lineNum">      12</span> <span class="tlaGNC">           8 :                 fprintf(stderr,</span></span>
+<span id="L13"><span class="lineNum">      13</span>              :                         &quot;%s: prev corrupt in node %p (%u) of %p\n&quot;,</span>
+<span id="L14"><span class="lineNum">      14</span>              :                         abortstr, node, count, head);</span>
+<span id="L15"><span class="lineNum">      15</span> <span class="tlaGNC">           8 :                 abort();</span></span>
+<span id="L16"><span class="lineNum">      16</span>              :         }</span>
+<span id="L17"><span class="lineNum">      17</span> <span class="tlaGNC">           6 :         return NULL;</span></span>
+<span id="L18"><span class="lineNum">      18</span>              : }</span>
+<span id="L19"><span class="lineNum">      19</span>              : </span>
+<span id="L20"><span class="lineNum">      20</span> <span class="tlaGNC">         652 : struct list_node *list_check_node(const struct list_node *node,</span></span>
+<span id="L21"><span class="lineNum">      21</span>              :                                   const char *abortstr)</span>
+<span id="L22"><span class="lineNum">      22</span>              : {</span>
+<span id="L23"><span class="lineNum">      23</span> <span class="tlaUNC">           0 :         const struct list_node *p, *n;</span></span>
+<span id="L24"><span class="lineNum">      24</span> <span class="tlaGNC">         652 :         int count = 0;</span></span>
+<span id="L25"><span class="lineNum">      25</span>              : </span>
+<span id="L26"><span class="lineNum">      26</span> <span class="tlaGNC">        1658 :         for (p = node, n = node-&gt;next; n != node; p = n, n = n-&gt;next) {</span></span>
+<span id="L27"><span class="lineNum">      27</span> <span class="tlaGNC">        1010 :                 count++;</span></span>
+<span id="L28"><span class="lineNum">      28</span> <span class="tlaGNC">        1010 :                 if (n-&gt;prev != p)</span></span>
+<span id="L29"><span class="lineNum">      29</span> <span class="tlaGNC">           4 :                         return corrupt(abortstr, node, n, count);</span></span>
+<span id="L30"><span class="lineNum">      30</span>              :         }</span>
+<span id="L31"><span class="lineNum">      31</span>              :         /* Check prev on head node. */</span>
+<span id="L32"><span class="lineNum">      32</span> <span class="tlaGNC">         648 :         if (node-&gt;prev != p)</span></span>
+<span id="L33"><span class="lineNum">      33</span> <span class="tlaGNC">          10 :                 return corrupt(abortstr, node, node, 0);</span></span>
+<span id="L34"><span class="lineNum">      34</span>              : </span>
+<span id="L35"><span class="lineNum">      35</span> <span class="tlaGNC">         638 :         return (struct list_node *)node;</span></span>
+<span id="L36"><span class="lineNum">      36</span>              : }</span>
+<span id="L37"><span class="lineNum">      37</span>              : </span>
+<span id="L38"><span class="lineNum">      38</span> <span class="tlaGNC">         526 : struct list_head *list_check(const struct list_head *h, const char *abortstr)</span></span>
+<span id="L39"><span class="lineNum">      39</span>              : {</span>
+<span id="L40"><span class="lineNum">      40</span> <span class="tlaGNC">         526 :         if (!list_check_node(&amp;h-&gt;n, abortstr))</span></span>
+<span id="L41"><span class="lineNum">      41</span> <span class="tlaGNC">           4 :                 return NULL;</span></span>
+<span id="L42"><span class="lineNum">      42</span> <span class="tlaGNC">         516 :         return (struct list_head *)h;</span></span>
+<span id="L43"><span class="lineNum">      43</span>              : }</span>
         </pre>
               </td>
             </tr>
